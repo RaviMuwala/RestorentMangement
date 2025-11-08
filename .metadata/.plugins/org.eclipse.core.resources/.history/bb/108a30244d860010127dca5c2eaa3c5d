@@ -1,0 +1,31 @@
+package com.model;
+
+
+public class Settings {
+    private int id;
+    private String upiId;       // e.g., "ravi@upi"
+    private String qrCodeLink;  // optional: hosted QR image URL (or file path)
+
+    public Settings() {}
+
+    public Settings(int id, String upiId, String qrCodeLink) {
+        this.id = id;
+        this.upiId = upiId;
+        this.qrCodeLink = qrCodeLink;
+    }
+
+    // Getters & Setters
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+
+    public String getUpiId() { return upiId; }
+    public void setUpiId(String upiId) { this.upiId = upiId; }
+
+    public String getQrCodeLink() { return qrCodeLink; }
+    public void setQrCodeLink(String qrCodeLink) { this.qrCodeLink = qrCodeLink; }
+
+    @Override
+    public String toString() {
+        return "Settings{id=" + id + ", upiId='" + upiId + "', qrCodeLink='" + qrCodeLink + "'}";
+    }
+}

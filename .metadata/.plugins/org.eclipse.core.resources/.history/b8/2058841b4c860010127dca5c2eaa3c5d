@@ -1,0 +1,30 @@
+package com.dao;
+
+public class DishDao {
+    public void addDish(Connection con, Dish d) throws SQLException {
+        String sql = "INSERT INTO Dish(name, price, category) VALUES (?, ?, ?)";
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, d.getName());
+            ps.setDouble(2, d.getPrice());
+            ps.setString(3, d.getCategory());
+            ps.executeUpdate();
+        }
+    }
+
+    public List<Dish> getAllDishes(Connection con) throws SQLException {
+        List<Dish> list = new ArrayList<>();
+        String sql = "SELECT * FROM Dish";
+        try (PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                list.add(new Dish(
+                    rs.getInt("id"),
+                    rs.getString("name"),
+                    rs.getDouble("price"),
+                    rs.getString("category")
+                ));
+            }
+        }
+        return list;
+    }
+}

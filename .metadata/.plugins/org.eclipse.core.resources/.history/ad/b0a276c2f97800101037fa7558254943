@@ -1,0 +1,56 @@
+package com.controller;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+import com.model.Booking;
+import com.service.BookService;
+
+public class Main {
+	public static void main(String args[])
+	{
+		Scanner sc = new Scanner(System.in);
+		
+		BookService bs=new BookService();
+		
+		
+		int choice = Integer.parseInt(sc.nextLine());
+			
+		switch(choice) {
+		
+		case 1: 
+			System.out.println ("Enter your name: ");
+			String name = sc.nextLine();
+			System.out.println ("Enter your name: ");
+			String address = sc.nextLine();
+			System.out.println ("Enter your name: ");
+			String mobile = sc.nextLine();
+			System.out.println ("Enter your name: ");
+			String pincode = sc.nextLine();
+//			List<Booking> list = new ArrayList<Booking>();
+//			list.add(name);
+//			list.add(address);
+//			list.add(mobile);
+//			list.add(pincode);
+//
+//			bs.insert();
+//		    
+			Booking booking = new Booking();
+			booking.setName(name);
+			booking.setAddress(address);
+			booking.setMob(mobile);
+			booking.setPincode(pincode);
+
+			List<Booking> list = new ArrayList<>();
+			list.add(booking);
+
+		
+
+		    
+		
+		}
+	}
+	
+
+}

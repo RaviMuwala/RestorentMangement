@@ -1,0 +1,39 @@
+package com.infobeans.First;
+
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Hello World!");
+
+        // Load Hibernate configuration
+        StandardServiceRegistry registry = new StandardServiceRegistryBuilder()
+        	    .configure("hibernate.cfg.xml") // ye resources folder me hi hona chahiye
+        	    .build();
+
+
+        SessionFactory sessionFactory = new MetadataSources(registry)
+                .buildMetadata()
+                .buildSessionFactory();
+
+        // Open session
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+
+        // Insert employee
+        Employee e = new Employee(102, "Rashmika", "Hyderabad");
+        session.persist(e);
+
+        tx.commit();
+        session.close();
+        sessionFactory.close();
+
+        System.out.println("Employee saved successfully!");
+    }
+}

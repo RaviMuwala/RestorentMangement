@@ -1,0 +1,47 @@
+package com.model;
+
+//order class
+
+public class RestaurantOrder {
+	private int orderId;
+	private int tableId;
+	private String items;
+	private double amount;
+	public int getOrderId() {
+		return orderId;
+	}
+	public void setOrderId(int orderId) {
+		this.orderId = orderId;
+	}
+	public int getTableId() {
+		return tableId;
+	}
+	public void setTableId(int tableId) {
+		this.tableId = tableId;
+	}
+	public String getItems() {
+		return items;
+	}
+	public void setItems(String items) {
+		this.items = items;
+	}
+	public double getAmount() {
+		return amount;
+	}
+	public void setAmount(double amount) {
+		this.amount = amount;
+	}
+	public RestaurantOrder(int orderId, int tableId, String items, double amount) {
+		super();
+		this.orderId = orderId;
+		this.tableId = tableId;
+		this.items = items;
+		this.amount = amount;
+	}
+	@Override
+	public String toString() {
+		return "Order [orderId=" + orderId + ", tableId=" + tableId + ", items=" + items + ", amount=" + amount + "]";
+	}
+	
+	
+}

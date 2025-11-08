@@ -1,0 +1,36 @@
+package com.infobeans.First;
+
+import org.hibernate.SharedSessionContract;
+import org.hibernate.boot.MetadataSources;
+import org.hibernate.boot.registry.StandardServiceRegistry;
+import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
+
+import com.mysql.cj.Session;
+import com.mysql.cj.xdevapi.SessionFactory;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.transaction.Transaction;
+
+
+public class App
+{
+    public static void main( String[] args )
+    {
+        System.out.println( "Hello World!" );
+        StandardServiceRegistry registry=new StandardServiceRegistryBuilder().configure("hibernate.cfg.xml").build();
+        EntityManagerFactory sessionfactory=new MetadataSources(registry).buildMetadata().buildSessionFactory();
+        Session session=(Session) ((org.hibernate.SessionFactory) sessionfactory).openSession();
+        Transaction tx=(Transaction) ((SharedSessionContract) session).beginTransaction();
+        Employee e=new Employee(102,"rashmika","heyderabad");
+        ((EntityManager) session).persist(e);
+        tx.commit();
+        ((Session) session).forceClose();
+        sessionfactory.close();
+        System.out.println("done ho gya");
+        
+        
+    
+    
+    }
+}
